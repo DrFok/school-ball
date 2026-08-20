@@ -2,9 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Школа мяча</title>
+  <title>Школа мяча — два адреса</title>
   <style>
-    /* 1. Базовые стили страницы */
     body {
       margin: 0;
       padding: 0;
@@ -14,10 +13,9 @@
       background-position: center;
       background-color: #f0f4f8;
       min-height: 100vh;
-      font-family: Arial, sans-serif; /* Чтобы шрифт был везде одинаковым */
+      font-family: Arial, sans-serif;
     }
 
-    /* Затемнение фона */
     .overlay {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -25,41 +23,72 @@
       z-index: 1;
     }
 
-    .content {
+    /* Контейнер на всю ширину листа */
+    .sheet {
+      width: 210mm;
+      max-width: 960px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 40px;
+      box-sizing: border-box;
       position: relative;
       z-index: 2;
-      max-width: 960px;
-      margin: auto;
-      padding: 40px;
     }
 
     h1 {
       color: #050000;
+      text-align: center;
       margin-bottom: 30px;
     }
 
-    /* 2. Стили для крупного текста */
+    /* Две колонки для двух адресов */
+    .locations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    @media print {
+      .locations-grid {
+        grid-template-columns: 1fr; /* на печати — одна колонка друг под другом */
+      }
+    }
+
+    /* Карточка для каждого адреса */
+    .location-card {
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .location-title {
+      font-size: 24px;
+      color: #0056b3;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
     .big-text {
-      font-size: 26px; /* Чуть уменьшил с 30px — на мобильных 30px слишком огромный */
+      font-size: 22px;
       line-height: 1.4;
     }
 
-    /* 3. Стили для списка (самое важное!) */
     .skills-list {
-      list-style: none; /* Убираем стандартные точки браузера */
-      padding-left: 0;  /* Убираем отступ слева */
-      margin-top: 25px;
+      list-style: none;
+      padding-left: 0;
+      margin-top: 20px;
       margin-bottom: 0;
     }
     
     .skills-list li {
-      font-size: 24px;
+      font-size: 22px;
       margin-bottom: 12px;
       position: relative;
       padding-left: 25px; 
     }
 
-    
     .skills-list li::before {
       content: "- ";
       position: absolute;
@@ -67,7 +96,6 @@
       font-weight: bold;
     }
 
-    /* Стили для ссылки */
     a {
       color: #0205d3;
       text-decoration: none;
@@ -82,37 +110,84 @@
       border: 0;
       height: 2px;
       background: #ccc;
-      margin: 30px 0;
+      margin: 20px 0;
+    }
+
+    /* --- НАСТРОЙКИ ДЛЯ ПЕЧАТИ --- */
+    @media print {
+      body {
+        background: none;
+        min-height: auto;
+      }
+      .overlay {
+        display: none;
+      }
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        box-shadow: none;
+      }
+      h1 {
+        text-align: center;
+        font-size: 28px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Затемнение -->
   <div class="overlay"></div>
 
-  <div class="content">
-    <h1>Приглашаем детей (3 - 6 лет) в "Школу мяча"</h1>
+  <div class="sheet">
+    <h1>Приглашаем детей (3–7 лет) в «Школу мяча»</h1>
 
-    <div class="session-desc">
-      <p class="big-text">
-        Адрес: ул. Волынская, д. <br>
-        Расписание: Вт, Чт, 16:10–16:50<br>
-        Занятия проходят на <span style="color: #e20808; font-weight: bold;">внебюджетной основе</span>.</p><br>
-       <p class="big-text"> Как попасть к нам?<br> Введи код <b>3949</b> на портале <a href="https://www.mos.ru/uslugi/obrazovanie/" target="_blank">mos.ru</a>!
-      </p>
+    <div class="locations-grid">
+      <!-- Адрес 1: Волынская -->
+      <div class="location-card">
+        <h2 class="location-title">Филиал на Волынской</h2><br>
+        <p class="big-text">
+          Адрес: ул. Волынская, д.<br>
+          Расписание: Вт, Чт, 16:10–16:50<br>
+          Занятия проходят на <span style="color: #e20808; font-weight: bold;">внебюджетной основе</span>.
+        </p>
+        <p class="big-text" style="margin-top: 15px;">
+          Как попасть к нам?<br>
+          Введи код <b>2480888</b> на портале <a href="https://www.mos.ru/pgu2/activity/" target="_blank">mos.ru</a>!
+        </p>
+
+        <hr>
+        <p class="big-text" style="margin-bottom: 15px;">На занятиях будем развивать:</p>
+        <ul class="skills-list">
+          <li>координацию движений и ловкость</li>
+          <li>глазомер и точность</li> 
+          <li>быстроту реакции и выносливость</li>
+          <li>укрепление мышц</li>
+        </ul>
+      </div>
+
+      <!-- Адрес 2: 50 лет Октября -->
+      <div class="location-card">
+        <h2 class="location-title">Филиал на 50 лет Октября</h2>
+        <p class="big-text">
+          Адрес: ул. 50 лет Октября, д. 3Б<br>
+          Расписание: Вт, Чт, 16:10–16:50<br>
+          Занятия проходят на <span style="color: #e20808; font-weight: bold;">внебюджетной основе</span>.
+        </p>
+        <p class="big-text" style="margin-top: 15px;">
+          Как попасть к нам?<br>
+          Введи код <b>2480895</b> на портале <a href="https://www.mos.ru/pgu2/activity/" target="_blank">mos.ru</a>!
+        </p>
+
+        <hr>
+        <p class="big-text" style="margin-bottom: 15px;">На занятиях будем развивать:</p>
+        <ul class="skills-list">
+          <li>координацию движений и ловкость</li>
+          <li>глазомер и точность</li> 
+          <li>быстроту реакции и выносливость</li>
+          <li>укрепление мышц</li>
+        </ul>
+      </div>
     </div>
-
-    <hr>
-
-    <p class="big-text" style="margin-bottom: 25px;">На занятиях будем развивать:</p>
-    
-    <!-- ПРАВИЛЬНЫЙ СПИСОК (без ручных тире!) -->
-    <ul class="skills-list">
-      <li>координацию движений и ловкость</li>
-      <li>глазомер и точность</li> 
-      <li>быстроту реакции и выносливость</li>
-      <li>укрепление мышц</li>
-    </ul>
   </div>
 </body>
 </html>
